@@ -1,0 +1,427 @@
+/*
+=====================================================
+ESTILOS GENERALES
+=====================================================
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    padding-top: 150px;
+    background:
+    linear-gradient(rgba(255,255,255,0.8)),
+    url("../img/RayoBG.jpg") center/cover no-repeat fixed;
+}
+
+/*
+=================
+MENÚ
+=================
+*/
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #E21921;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    z-index: 1;
+}
+
+/* Menú principal */
+.menu {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+/* Links del menú */
+
+.menu a, .submenu li a {
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    font-size: 30px;
+    display: block;
+}
+
+/* Hover del menú */
+.menu a:hover, .submenu li a:hover {
+    background-color: #E21921;
+    border-radius: 5px;
+}
+
+.menu li {
+    position: relative;
+}
+
+/* Submenú oculto */
+
+.submenu {
+    display: none;
+    position: absolute;
+    top: 100%;           /* Mantiene: justo debajo */
+    left: 50%;           /* CAMBIO: centra horizontalmente */
+    transform: translateX(-50%); /* CAMBIO: ajusta el centro exacto */
+    background: #222;
+    min-width: 180px;
+    padding: 10px 0;
+    z-index: 1000;
+}
+
+/* Mostrar al pasar el ratón */
+.menu li:hover .submenu {
+    display: block;
+}
+
+/* Cada opción del submenu */
+.submenu li {
+    padding: 10px 15px;
+}
+
+/*
+=====================================================
+SECCIÓN PORTADA
+=====================================================
+*/
+
+.portada {
+    text-align: center;
+    padding: 10px;
+    background-image: url('img/estadio1.jpg');
+    background-size: cover;
+    color: black;
+}
+
+.portada h2 {
+    font-size: 40px;
+    padding: 0px 10px;
+}
+
+.portada p {
+    font-size: 30px;
+}
+
+/*
+=====================================================
+GALERÍA
+=====================================================
+*/ 
+
+.galeria img {
+    width: 300px;
+    height: 200px;
+    border-radius: 10px;
+}
+
+/*
+=====================
+MINIATURAS
+=====================
+*/
+
+#galeria {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+#galeria h2 {
+    margin-bottom: 40px;
+    font-size: 40px;
+}
+
+/* contenedor */
+
+.galeria-container {
+    max-width: 800px;
+    margin: 0 auto; /*centra horizontalmente elementos de bloque*/ 
+}
+
+/* imagen principal */
+
+.imagen-principal img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover; /*mantiene proporcion original*/
+    border-radius: 15px;
+}
+
+/* miniaturas */
+
+.miniaturas {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+    flex-wrap: wrap; /*hace que los elementos no salten de linea*/
+}
+
+/* imágenes pequeñas */
+
+.thumb {
+    width: 180px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+.thumb:hover {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.thumb.active {
+    border: 3px solid #E21921;
+    opacity: 1;
+}
+
+
+/*
+==================
+CALCULADORA 
+==================
+*/
+
+.calculadora {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 10px 20px;
+    border-radius: 15px;
+}
+
+#calculadora {
+    text-align: center;
+}
+
+#calculadora h2 {
+    padding: 30px;
+    font-size: 40px;
+}
+
+/* cada sector */
+
+.sector {
+    border-bottom: 1px solid #ccc;
+    padding: 10px 0;
+}
+
+/* títulos */
+
+.sector h3 {
+    margin-bottom: 10px;
+    font-size: 24px;
+    color: #E21921;
+    text-align: left;
+}
+
+.sector p {
+  margin: 0;
+  text-align: left;
+  min-width: 140px;
+}
+
+.sector label {
+  margin: 0;
+  text-align: left;
+  min-width: 140px;
+}
+
+/* inputs */
+
+.sector input {
+    width: 100px;
+    padding: 8px;
+    margin: 10px 0;
+}
+
+/*ALINEAR INPUT + SUBTOTAL*/
+
+.sector-linea {
+    display: grid;
+    grid-template-columns: 200px 150px;
+    justify-content: space-between; /*distribuye los elementos flex colocando el primero al inicio, el último al final, y reparte el espacio sobrante equitativamente entre los elementos del medio.*/
+    align-items: center;
+    margin-top: 10px;  
+    font-size: 24px;
+}
+
+.calculadora button {
+    margin-top: 25px;
+    width: 100%;
+    padding: 15px;
+    background: #E21921;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px; 
+}
+
+#resultadoFinal {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/*
+=====================
+FORMULARIO
+=====================
+*/
+
+#registro {
+    padding: 50px 20px;
+}
+
+#registro h2 {
+    text-align: center;
+    padding: 20px;
+    font-size: 40px;
+}
+
+form {
+    background: white;
+    max-width: 600px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+form input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 5px;
+}
+
+small {
+    color: #E21921;
+    display: block;
+    margin-bottom: 15px;
+}
+
+form button {
+    width: 100%;
+    padding: 12px;
+    background: #E21921;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/*
+=========================
+POPUP
+=========================
+*/
+
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-contenido {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/*
+========================
+FOOTER
+========================
+*/
+
+.footer {
+    background: #111;
+    color: white;
+    margin-top: 50px;
+    padding-top: 40px;
+}
+
+.footer-contenido {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+.footer-seccion {
+    max-width: 300px;
+    margin: 10px;
+}
+
+.footer-seccion h3 {
+    margin-bottom: 10px;
+    color: #E21921;
+}
+
+.footer-seccion ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-seccion ul li {
+    margin: 5px 0;
+}
+
+.footer-seccion a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-seccion a:hover {
+    color: #E21921;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 15px;
+    border-top: 1px solid #333;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+/*
+========================
+RESPONSIVE
+========================
+*/
+
+@media (max-width: 768px) {
+
+    .menu {
+        flex-direction: column;
+    }
+
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    
+
+}

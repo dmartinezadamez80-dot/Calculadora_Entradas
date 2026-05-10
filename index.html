@@ -1,0 +1,298 @@
+<!--
+=====================================================
+PÁGINA WEB - ENTRADAS FINAL CONFERENCE LEAGUE 26/27
+- Menú desplegable
+- Galería de imágenes
+- Calculadora de entradas
+- Formulario de registro
+=====================================================
+-->
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título de la página -->
+    <title>Entradas Fútbol</title>
+
+    <!-- Enlace al archivo CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<!-- ===========
+MENÚ 
+============ -->
+    <header>
+
+        <h1>UEFA Conference League 2026/2027</h1>
+
+        <nav>
+
+            <ul class="menu">
+
+                <li>
+
+                    <a href="#">Menú</a>
+
+                    <!-- Submenú -->
+                    <ul class="submenu">
+
+                        <li><a href="#galeria">Galería</a></li>
+                        <li><a href="#calculadora">Calculadora</a></li>
+                        <li><a href="#registro">Registro</a></li>
+                        
+                    </ul>
+
+                </li>
+                
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <section class="portada">
+
+        <h2>Reserva de entradas - Final UEFA Conference League</h2>
+        <p>¡Acompañanos a apoyar al Rayo Vallecano en un día histórico!</p>
+
+    </section>
+
+<!-- ===============
+GALERÍA 
+================ -->
+
+    <section id="galeria">
+
+        <h2>Galería</h2>
+
+        <div class="galeria-container">
+
+            <!-- IMAGEN PRINCIPAL -->
+            <div class="imagen-principal">
+
+                <img id="fotoGrande" src="img/Rayo1.jpg" alt="Imagen principal">
+                
+            </div>
+
+            <!-- MINIATURAS -->
+            <div class="miniaturas">
+
+                <img src="img/Rayo1.jpg" class="thumb active">
+                <img src="img/Rayo2.jpg" class="thumb">
+                <img src="img/Rayo3.jpg" class="thumb">
+                <img src="img/Rayo4.jpg" class="thumb">
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================
+        CALCULADORA 
+    ================= -->
+
+    <section id="calculadora">
+
+        <h2>Calculadora de Entradas</h2>
+
+        <div class="calculadora">
+
+            <!-- PISTA -->
+
+            <div class="sector">
+
+                <h3>GRADA ESTE - 120€</h3> 
+
+                    <div class="sector-linea">
+
+                    <label>Nº Entradas:</label>
+                    <input type="number" class="cantidad" data-precio="120" data-subtotal="subtotalEste" min="0" value="0">
+
+                    <p>Subtotal: <span id="subtotalEste">0€</span></p>
+
+                </div>
+
+            </div>
+
+            <!-- GRADA -->
+
+            <div class="sector">
+
+                <h3>GRADA OESTE - 80€</h3>
+
+                <div class="sector-linea">
+
+                    <label>Nº Entradas:</label>
+                    <input type="number" class="cantidad" data-precio="80" data-subtotal="subtotalOeste" min="0" value="0">
+
+                    <p>Subtotal: <span id="subtotalOeste">0€</span></p>
+
+                </div>
+
+            </div>
+
+            <!-- ANFITEATRO -->
+
+            <div class="sector">
+
+                <h3>FONDO NORTE - 60€</h3>
+
+                <div class="sector-linea">
+
+                    <label>Nº Entradas:</label>
+                    <input type="number" class="cantidad" data-precio="60" data-subtotal="subtotalNorte" min="0" value="0">
+
+                    <p>Subtotal: <span id="subtotalNorte">0€</span></p>
+
+                </div>
+
+            </div>
+
+            <!-- VIP -->
+
+            <div class="sector">
+
+                <h3>PALCO VIP - 200€</h3>
+
+                <div class="sector-linea">
+
+                    <label>Nº Entradas:</label>
+                    <input type="number" class="cantidad" data-precio="200" data-subtotal="subtotalVip" min="0" value="0">
+
+                    <p>Subtotal: <span id="subtotalVip">0€</span></p>
+
+                </div>
+
+            </div>
+
+            <!-- BOTÓN TOTAL -->
+            <button onclick="calcularTotal()">
+                Precio Total
+            </button>
+
+            <!-- RESULTADO -->
+            <div id="resultadoFinal"></div>
+
+        </div>
+
+    </section>
+
+<!-- ===============
+FORMULARIO 
+================ -->
+
+    <section id="registro">
+
+        <h2>Formulario de Registro</h2>
+
+        <form id="formulario">
+
+            <!-- Nombre -->
+            <label>Nombre:</label>
+            <input type="text" id="nombre" required>
+            <small id="mensajeNombre"></small>
+
+            <!-- Apellidos -->
+            <label>Apellidos:</label>
+            <input type="text" id="apellidos" required>
+            <small id="mensajeApellidos"></small>
+
+            <!-- DNI -->
+            <label>DNI:</label>
+            <input type="text" id="dni" required>
+            <small id="mensajeDni"></small>
+
+            <!-- Email -->
+            <label>Email:</label>
+            <input type="email" id="email" required>
+            <small id="mensajeEmail"></small>
+
+            <!-- Botón enviar -->
+            <button type="submit">Enviar Registro</button>
+
+        </form>
+
+    </section>
+    
+<!-- ==================
+POPUP 
+==================== -->
+
+    <div id="popup" class="popup">
+
+        <div class="popup-contenido">
+
+            <h3>Registro enviado correctamente</h3>
+            <button onclick="cerrarPopup()">Cerrar</button>
+
+        </div>
+
+    </div>
+
+    <!-- Enlace al archivo JavaScript -->
+
+    <script src="js/app.js"></script>
+
+<!-- ======================
+FOOTER
+======================= -->
+
+    <footer class="footer">
+
+        <div class="footer-contenido">
+
+            <!-- Información -->
+            <div class="footer-seccion">
+
+                <h3>Final Conference League 202/2027</h3>
+
+                <p>Compra segura de entradas oficiales para la final del Mundial en Estados Unidos 2026.</p>
+
+            </div>
+
+            <!-- Enlaces -->
+            <div class="footer-seccion">
+
+                <h3>Enlaces</h3>
+
+                <ul>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#calculadora">Entradas</a></li>
+                    <li><a href="#registro">Registro</a></li>
+                </ul>
+
+            </div>
+
+            <!-- Contacto -->
+            <div class="footer-seccion">
+
+                <h3>Contacto</h3>
+
+                <p>Email: soporte@UEFAConferenceLeague.com</p>
+                <p>Tel: +34 600 000 000</p>
+
+            </div>
+
+        </div>
+
+        <!-- Derechos -->
+        <div class="footer-bottom">
+
+            <p>© 2026 Todos los derechos reservados - UEFA Conference League</p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
+
